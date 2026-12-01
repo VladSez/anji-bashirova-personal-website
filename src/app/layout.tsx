@@ -8,7 +8,9 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap" });
+// Inter is self-hosted and preloaded by next/font. "block" hides text for the
+// split second it takes to arrive instead of flashing the fallback font first.
+const inter = Inter({ subsets: ["latin"], display: "block", preload: true });
 
 export const metadata: Metadata = {
   title:
