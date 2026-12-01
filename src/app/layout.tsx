@@ -4,15 +4,19 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Analytics } from "@vercel/analytics/next";
 
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+// Inter is self-hosted and preloaded by next/font. "block" hides text for the
+// split second it takes to arrive instead of flashing the fallback font first.
+const inter = Inter({ subsets: ["latin"], display: "block", preload: true });
 
 export const metadata: Metadata = {
   title:
     "Anzhelika Bashirova Portfolio | Illustrations, Graphic Design, Art and more",
   description:
-    "Anzhelika Bashirova creative portfolio website with illustrations,graphic design, art and more",
+    "Anzhelika Bashirova creative portfolio website with illustrations, graphic design, art and more",
   keywords: [
     "portfolio",
     "creative",
@@ -40,15 +44,18 @@ export const metadata: Metadata = {
   authors: [{ name: "Anzhelika Bashirova" }],
   creator: "Anzhelika Bashirova",
   publisher: "Anzhelika Bashirova",
-  metadataBase: new URL("https://mebashirova.com"),
+  metadataBase: new URL(SITE_URL),
   robots: {
     index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
       follow: true,
+      "max-image-preview": "large",
     },
+  },
+  alternates: {
+    canonical: "/",
   },
   openGraph: {
     type: "website",
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
     url: "https://mebashirova.com",
     images: [
       {
-        url: "/assets/og-images/nina-og.png",
+        url: "/assets/og-images/nina-og.jpg",
         width: 1200,
         height: 630,
         alt: "Anzhelika Bashirova | Creative Portfolio",
@@ -74,13 +81,31 @@ export const metadata: Metadata = {
       "Anzhelika Bashirova creative portfolio website with illustrations, graphic design, art and more",
     images: [
       {
-        url: "/assets/og-images/nina-og.png",
+        url: "/assets/og-images/nina-og.jpg",
         width: 1200,
         height: 630,
         alt: "Anzhelika Bashirova | Creative Portfolio",
       },
     ],
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_NAME,
+  url: SITE_URL,
+  image: `${SITE_URL}/assets/anji-bio.png`,
+  jobTitle: "Illustrator and Graphic Artist",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Warsaw",
+    addressCountry: "PL",
+  },
+  sameAs: [
+    "https://www.behance.net/anzhelibashiro",
+    "https://dribbble.com/Bashirova",
+  ],
 };
 
 export default function RootLayout({
@@ -91,6 +116,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className={inter.className}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <Navbar />
         <main className="bg-white">{children}</main>
         <Footer />
