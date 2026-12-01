@@ -72,6 +72,7 @@ import ImOk7 from "@/assets/im-ok/7.webp";
 import ImOkBack from "@/assets/im-ok/back.webp";
 
 import type { PORTFOLIO_ITEMS } from "@/app/consts";
+import { SITE_URL } from "@/lib/site";
 
 type PortfolioSlugKeys = (typeof PORTFOLIO_ITEMS)[number]["slug"];
 
@@ -95,17 +96,17 @@ const projects = {
   "character-design-sasha": {
     title: "Character Design Sasha",
     images: [SashaGirl1, SashaGirl2],
-    ogImageUrl: "/assets/og-images/sasha-og.png",
+    ogImageUrl: "/assets/og-images/sasha-og.jpg",
   },
   "character-design-nina": {
     title: "Character Design Nina",
     images: [NinaGirl],
-    ogImageUrl: "/assets/og-images/nina-og.png",
+    ogImageUrl: "/assets/og-images/nina-og.jpg",
   },
   "game-cards": {
     title: "Game cards",
     images: [GameCardsCover, GameCards1, GameCards2, GameCards4, GameCards3],
-    ogImageUrl: "/assets/og-images/game-card-og.png",
+    ogImageUrl: "/assets/og-images/game-card-og.jpg",
   },
   "vector-pack": {
     title: "Vector Pack",
@@ -127,7 +128,7 @@ const projects = {
       VectorGirl15,
       VectorGirl16,
     ],
-    ogImageUrl: "/assets/og-images/vector-pack-og.png",
+    ogImageUrl: "/assets/og-images/vector-pack-og.jpg",
   },
   "how-to-find-friends": {
     title: "How to find friends?",
@@ -153,22 +154,22 @@ const projects = {
       HowToFindFriends18,
       HowToFindFriends19,
     ],
-    ogImageUrl: "/assets/og-images/how-to-find-friends-og.png",
+    ogImageUrl: "/assets/og-images/how-to-find-friends-og.jpg",
   },
   "self-portrait": {
     title: "Self-portrait",
     images: [SelfPortrait],
-    ogImageUrl: "/assets/og-images/self-portrait.png",
+    ogImageUrl: "/assets/og-images/self-portrait-og.jpg",
   },
   "girl-boy-and-the-cat": {
     title: "Girl, boy, and the cat",
     images: [Fam1, Fam2],
-    ogImageUrl: "/assets/og-images/fam-og.png",
+    ogImageUrl: "/assets/og-images/fam-og.jpg",
   },
   "we-are-babies": {
     title: "We are babies",
     images: [Baby1, Baby4, Baby3, Baby2],
-    ogImageUrl: "/assets/og-images/baby-og.png",
+    ogImageUrl: "/assets/og-images/baby-og.jpg",
   },
 } as const satisfies {
   [key in PortfolioSlugKeys]: {
@@ -178,6 +179,9 @@ const projects = {
     ogImageUrl: string;
   };
 };
+
+// Only the known projects exist; any other slug is a static 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.keys(projects).map((slug) => ({
@@ -195,7 +199,7 @@ export async function generateMetadata({
   const project = projects[slug];
 
   if (!project) {
-    throw new Error("Project not found");
+    notFound();
   }
 
   return {
@@ -214,7 +218,7 @@ export async function generateMetadata({
       ],
       type: "website",
       siteName: "Anzhelika Bashirova | Portfolio",
-      url: `https://mebashirova.com/work/${slug}`,
+      url: `${SITE_URL}/work/${slug}`,
     },
     twitter: {
       card: "summary_large_image",
@@ -229,10 +233,12 @@ export async function generateMetadata({
         },
       ],
     },
+    alternates: {
+      canonical: `/work/${slug}`,
+    },
     robots: {
       index: true,
       follow: true,
-      nocache: true,
       googleBot: {
         index: true,
         follow: true,
@@ -256,7 +262,7 @@ export default async function ProjectPage({
 
   return (
     <>
-      <main className="container mx-auto px-4 pt-24 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 pt-24 sm:px-6 lg:px-8">
         <BackToMainPage />
 
         <h1
@@ -281,13 +287,15 @@ export default async function ProjectPage({
                 src={image}
                 alt={`${project.title} - Image ${index + 1}`}
                 placeholder="blur"
-                sizes="(max-width: 1200px) 100vw, 1200px"
+                // The first image is the LCP element; the rest lazy-load.
+                preload={index === 0}
+                sizes="(max-width: 768px) 100vw, 800px"
               />
             </div>
           ))}
         </div>
         <BackToMainPage />
-      </main>
+      </div>
     </>
   );
 }

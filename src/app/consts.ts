@@ -8,11 +8,8 @@ import ImOkCover from "@/assets/im-ok/cover.webp";
 
 import { type StaticImageData } from "next/image";
 
-const getRandomId = () => Math.floor(Math.random() * 1000000);
-
 export const PORTFOLIO_ITEMS = [
   {
-    id: getRandomId(),
     title: "I'm ok",
     src: ImOkCover,
     alt: "Cover of the hand-drawn zine 'I'm ok' with shooting stars on pink paper",
@@ -20,7 +17,6 @@ export const PORTFOLIO_ITEMS = [
     type: "image",
   },
   {
-    id: getRandomId(),
     title: "How to find friends?",
     src: HowToFindFriends,
     alt: "Cover illustration for children's book 'How to find friends?' featuring colorful characters",
@@ -28,7 +24,6 @@ export const PORTFOLIO_ITEMS = [
     type: "image",
   },
   {
-    id: getRandomId(),
     title: "Game cards",
     src: GameCardsCover,
     alt: "Custom designed game cards featuring original artwork and illustrations for tabletop gaming",
@@ -36,7 +31,6 @@ export const PORTFOLIO_ITEMS = [
     type: "image",
   },
   {
-    id: getRandomId(),
     title: "Girl, boy, and the cat",
     src: Fam1,
     alt: "Digital illustration featuring a girl, boy and cat in a cozy scene showcasing family relationships and companionship",
@@ -44,7 +38,6 @@ export const PORTFOLIO_ITEMS = [
     type: "image",
   },
   {
-    id: getRandomId(),
     title: "Character Design Sasha",
     src: SashaCover,
     alt: "Digital illustration of Sasha character design showing a young girl with unique personality traits",
@@ -52,7 +45,6 @@ export const PORTFOLIO_ITEMS = [
     type: "image",
   },
   {
-    id: getRandomId(),
     title: "Vector Pack",
     src: "/vector-pack-gif.mp4",
     fallbackImg: "/assets/vector-pack/v9.jpg",
@@ -61,7 +53,6 @@ export const PORTFOLIO_ITEMS = [
     type: "video",
   },
   {
-    id: getRandomId(),
     title: "Self-portrait",
     src: SelfPortrait,
     alt: "Self-portrait illustration by Anzhelika Bashirova",
@@ -69,16 +60,14 @@ export const PORTFOLIO_ITEMS = [
     type: "image",
   },
   {
-    id: getRandomId(),
     title: "We are babies",
     src: "/babies.mp4",
     fallbackImg: "/assets/we-are-babies/baby1.webp",
-    alt: "",
+    alt: "Animated illustrations from the 'We are babies' series",
     slug: "we-are-babies",
     type: "video",
   },
   {
-    id: getRandomId(),
     title: "Character Design Nina",
     src: NinaCover,
     alt: "Digital illustration of Nina character design depicting a stylized female character with distinctive features",
@@ -88,7 +77,6 @@ export const PORTFOLIO_ITEMS = [
 ] as const satisfies readonly (ImageType | VideoType)[];
 
 type ImageType = {
-  id: number;
   title: string;
   src: StaticImageData;
   alt: string;
@@ -97,7 +85,6 @@ type ImageType = {
 };
 
 type VideoType = {
-  id: number;
   title: string;
   src: string;
   fallbackImg: string;

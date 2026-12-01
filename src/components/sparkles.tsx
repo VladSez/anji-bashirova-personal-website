@@ -5,7 +5,7 @@ import React, {
   useEffect,
   useRef,
   useState,
-  useLayoutEffect,
+  useSyncExternalStore,
 } from "react";
 
 const DEFAULT_COLOR = "#FFC700";
@@ -121,11 +121,6 @@ const useRandomInterval = (
   return cancel;
 };
 
-const useEnhancedEffect =
-  typeof window !== "undefined" && process.env.NODE_ENV !== "test"
-    ? useLayoutEffect
-    : useEffect;
-
 export const Sparkles = ({
   color = DEFAULT_COLOR,
   children,
@@ -204,22 +199,22 @@ const Sparkle = ({ size, color, style }: SparkleProps) => {
   );
 };
 
-interface NoSSRProps {
+const subscribe = () => () => {};
+
+// Renders children only on the client (sparkles use random positions,
+// so rendering them on the server would cause hydration mismatches).
+function NoSSR({
+  children,
+  fallback = null,
+}: {
   children: React.ReactNode;
-  defer?: boolean;
   fallback?: React.ReactNode;
-}
+}) {
+  const isClient = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  );
 
-function NoSSR({ children, defer = false, fallback = null }: NoSSRProps) {
-  const [isMounted, setMountedState] = useState(false);
-
-  useEnhancedEffect(() => {
-    if (!defer) setMountedState(true);
-  }, [defer]);
-
-  useEffect(() => {
-    if (defer) setMountedState(true);
-  }, [defer]);
-
-  return isMounted ? children : fallback;
+  return isClient ? children : fallback;
 }

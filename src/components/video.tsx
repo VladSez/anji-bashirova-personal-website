@@ -6,9 +6,10 @@ import { useCallback, useEffect, useRef } from "react";
 interface VideoProps {
   src: string;
   fallbackImg: string;
+  label: string;
 }
 
-export const Video = ({ src, fallbackImg }: VideoProps) => {
+export const Video = ({ src, fallbackImg, label }: VideoProps) => {
   const [inViewRef, inView] = useInView({
     threshold: 0.5,
   });
@@ -20,29 +21,24 @@ export const Video = ({ src, fallbackImg }: VideoProps) => {
       videoRef.current = node;
       // Callback refs, like the one from `useInView`, is a function that takes the node as an argument
       inViewRef(node);
-
-      if (node) {
-        node.addEventListener("click", function () {
-          if (this.paused) {
-            this.play();
-          } else {
-            this.pause();
-          }
-        });
-      }
     },
     [inViewRef]
   );
 
   useEffect(() => {
-    if (!videoRef || !videoRef.current) {
+    const video = videoRef.current;
+    if (!video) {
       return;
     }
 
+    // The video only starts downloading once it scrolls into view
+    // (preload="none"), so it doesn't compete with images on first load.
     if (inView) {
-      videoRef.current.play();
+      video.play().catch(() => {
+        // Autoplay can be blocked (e.g. low-power mode); the poster stays visible.
+      });
     } else {
-      videoRef.current.pause();
+      video.pause();
     }
   }, [inView]);
 
@@ -52,20 +48,26 @@ export const Video = ({ src, fallbackImg }: VideoProps) => {
         style={{
           paddingBottom: (2 / 2.67) * 100 + "%", // keeps aspect ratio
         }}
-        className=""
       />
       <video
         className="absolute top-0 left-0 w-full h-full cursor-pointer"
-        autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         ref={setRefs}
         poster={fallbackImg}
+        aria-label={label}
+        onClick={(event) => {
+          const video = event.currentTarget;
+          if (video.paused) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }}
       >
-        {/* #t=0.001 is needed to show thumbnail on ios devices */}
-        <source src={`${src}#t=0.001`} type="video/mp4" />
+        <source src={src} type="video/mp4" />
         <p> Sorry, your browser doesn&apos;t support embedded videos.</p>
       </video>
     </div>
