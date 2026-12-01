@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image, { type StaticImageData } from "next/image";
+import { type StaticImageData } from "next/image";
 import Link from "next/link";
 
 import SashaGirl1 from "@/assets/sasha/girl1.png";
@@ -73,6 +73,7 @@ import ImOkBack from "@/assets/im-ok/back.webp";
 
 import type { PORTFOLIO_ITEMS } from "@/app/consts";
 import { SITE_URL } from "@/lib/site";
+import { ProjectGallery } from "@/components/project-gallery";
 
 type PortfolioSlugKeys = (typeof PORTFOLIO_ITEMS)[number]["slug"];
 
@@ -277,23 +278,7 @@ export default async function ProjectPage({
         )}
         {/* <p className="mb-8 text-gray-600">{project.description}</p> */}
 
-        <div className="grid gap-8 justify-center pb-14">
-          {project.images.map((image, index) => (
-            <div
-              key={index}
-              className="rounded-lg w-full md:w-[800px] block relative"
-            >
-              <Image
-                src={image}
-                alt={`${project.title} - Image ${index + 1}`}
-                placeholder="blur"
-                // The first image is the LCP element; the rest lazy-load.
-                preload={index === 0}
-                sizes="(max-width: 768px) 100vw, 800px"
-              />
-            </div>
-          ))}
-        </div>
+        <ProjectGallery title={project.title} images={project.images} />
         <BackToMainPage />
       </div>
     </>
