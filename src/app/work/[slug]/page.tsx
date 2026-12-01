@@ -61,11 +61,37 @@ import Baby2 from "@/assets/we-are-babies/baby2.webp";
 import Baby3 from "@/assets/we-are-babies/baby3.webp";
 import Baby4 from "@/assets/we-are-babies/baby4.webp";
 
+import ImOkCover from "@/assets/im-ok/cover.webp";
+import ImOk1 from "@/assets/im-ok/1.webp";
+import ImOk2 from "@/assets/im-ok/2.webp";
+import ImOk3 from "@/assets/im-ok/3.webp";
+import ImOk4 from "@/assets/im-ok/4.webp";
+import ImOk5 from "@/assets/im-ok/5.webp";
+import ImOk6 from "@/assets/im-ok/6.webp";
+import ImOk7 from "@/assets/im-ok/7.webp";
+import ImOkBack from "@/assets/im-ok/back.webp";
+
 import type { PORTFOLIO_ITEMS } from "@/app/consts";
 
 type PortfolioSlugKeys = (typeof PORTFOLIO_ITEMS)[number]["slug"];
 
 const projects = {
+  "im-ok": {
+    title: "I'm ok",
+    subtitle: "Zine · 2026",
+    images: [
+      ImOkCover,
+      ImOk1,
+      ImOk2,
+      ImOk3,
+      ImOk4,
+      ImOk5,
+      ImOk6,
+      ImOk7,
+      ImOkBack,
+    ],
+    ogImageUrl: "/assets/og-images/im-ok-og.png",
+  },
   "character-design-sasha": {
     title: "Character Design Sasha",
     images: [SashaGirl1, SashaGirl2],
@@ -147,6 +173,7 @@ const projects = {
 } as const satisfies {
   [key in PortfolioSlugKeys]: {
     title: string;
+    subtitle?: string;
     images: StaticImageData[];
     ogImageUrl: string;
   };
@@ -232,9 +259,16 @@ export default async function ProjectPage({
       <main className="container mx-auto px-4 pt-24 sm:px-6 lg:px-8">
         <BackToMainPage />
 
-        <h1 className="mb-16 mt-10 text-3xl font-bold uppercase text-center">
+        <h1
+          className={`${"subtitle" in project ? "mb-3" : "mb-16"} mt-10 text-3xl font-bold uppercase text-center`}
+        >
           {project.title}
         </h1>
+        {"subtitle" in project && (
+          <p className="mb-16 text-sm uppercase tracking-[0.08em] text-gray-600 text-center">
+            {project.subtitle}
+          </p>
+        )}
         {/* <p className="mb-8 text-gray-600">{project.description}</p> */}
 
         <div className="grid gap-8 justify-center pb-14">

@@ -4,12 +4,21 @@ import GameCardsCover from "@/assets/game-cards/gm1.png";
 import HowToFindFriends from "@/assets/how-to-find-friends-book/0.png";
 import SelfPortrait from "@/assets/self-portrait/self-portrait.png";
 import Fam1 from "@/assets/fam/fam1.webp";
+import ImOkCover from "@/assets/im-ok/cover.webp";
 
 import { type StaticImageData } from "next/image";
 
 const getRandomId = () => Math.floor(Math.random() * 1000000);
 
 export const PORTFOLIO_ITEMS = [
+  {
+    id: getRandomId(),
+    title: "I'm ok",
+    src: ImOkCover,
+    alt: "Cover of the hand-drawn zine 'I'm ok' with shooting stars on pink paper",
+    slug: "im-ok",
+    type: "image",
+  },
   {
     id: getRandomId(),
     title: "How to find friends?",
